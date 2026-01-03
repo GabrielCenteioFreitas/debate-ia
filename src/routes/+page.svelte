@@ -68,7 +68,7 @@
     <input name="theme" type="text" placeholder="Insira o tema..." class="px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700">
   </section>
 
-  <button class="bg-zinc-100 text-zinc-900 rounded-lg text-2xl font-bold w-full py-2 cursor-pointer hover:bg-white transition-colors disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500" disabled>
+  <button class="bg-zinc-100 text-zinc-900 rounded-lg text-xl font-bold w-full py-2 cursor-pointer hover:bg-white transition-colors disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500" disabled>
     Iniciar Debate
   </button>
 </main>
