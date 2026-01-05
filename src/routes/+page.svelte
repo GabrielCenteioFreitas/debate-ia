@@ -1,28 +1,30 @@
 <script>
+  import { goto } from '$app/navigation';
   import ModelSelect from '../components/ModelSelect.svelte';
   import RadioGroup from '../components/RadioGroup.svelte';
   import TextInput from '../components/TextInput.svelte';
+  import { modelOptions } from '$lib/models';
 
   let model1 = 'gemini-3-pro-preview'
   let model2 = 'gemini-3-pro-preview'
   let startModel = 'random_model'
   let theme = ''
 
-  const modelOptions = [
-    { value: 'gemini-3-pro-preview', label: 'Gemini 3 Pro' },
-    { value: 'gemini-3-flash-preview', label: 'Gemini 3 Flash' },
-    { value: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash' },
-    { value: 'gemini-2.5-flash-lite', label: 'Gemini 2.5 Flash Lite' },
-    { value: 'gemini-2.5-pro', label: 'Gemini 2.5 Pro' },
-    { value: 'gemini-2.0-flash', label: 'Gemini 2 Flash' },
-    { value: 'gemini-2.0-flash-lite', label: 'Gemini 2 Flash Lite' },
-  ]
-
   const startModelOptions = [
     { id: 'model1', value: 'model_1', label: 'Modelo 1', checked: false },
     { id: 'model2', value: 'model_2', label: 'Modelo 2', checked: false },
     { id: 'random', value: 'random_model', label: 'Aleatório', checked: true },
   ]
+
+  function startDebate() {
+    const params = new URLSearchParams({
+      model1,
+      model2,
+      startModel,
+      theme,
+    });
+    goto(`/chat?${params.toString()}`);
+  }
 </script>
 
 <main class="h-dvh w-full max-w-xl mx-auto flex flex-col items-center justify-start gap-6 px-4 py-8">
@@ -52,6 +54,7 @@
   <button
     class="bg-zinc-100 text-zinc-900 rounded-lg text-xl font-bold w-full py-2 cursor-pointer hover:bg-white transition-colors disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
     disabled={theme.length <= 5}
+    on:click={startDebate}
   >
     Iniciar Debate
   </button>
