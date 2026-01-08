@@ -5,8 +5,8 @@
   import TextInput from '../components/TextInput.svelte';
   import { modelOptions } from '$lib/models';
 
-  let model1 = 'gemini-3-pro-preview'
-  let model2 = 'gemini-3-pro-preview'
+  let model1 = 'gemini-2.5-flash'
+  let model2 = 'gemini-2.5-flash'
   let startModel = 'random_model'
   let theme = ''
 
@@ -52,7 +52,7 @@
   />
 
   <button
-    class="bg-zinc-100 text-zinc-900 rounded-lg text-xl font-bold w-full py-2 cursor-pointer hover:bg-white transition-colors disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500"
+    class="bg-blue-600 hover:bg-blue-700 rounded-lg text-xl font-bold w-full py-2 cursor-pointer transition-colors disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-400"
     disabled={theme.length <= 5}
     on:click={startDebate}
   >
